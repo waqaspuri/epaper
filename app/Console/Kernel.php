@@ -15,7 +15,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        // Run epaper image cleanup daily at 2 AM
+        $schedule->command('epaper:cleanup-old-images')->dailyAt('02:00');
     }
 
     /**
